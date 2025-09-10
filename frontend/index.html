@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Disaster Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <h1 class="title"> AI Disaster Assistant</h1>
+                <p class="subtitle">Step-by-step guidance for emergencies</p>
+            </div>
+            <div class="header-controls">
+                <div class="language-wrapper">
+                    <i class="fas fa-language"></i>
+                    <select id="languageSelector">
+                        <option value="en-IN">English</option>
+                        <option value="hi-IN">हिन्दी (Hindi)</option>
+                        <option value="mr-IN">मराठी (Marathi)</option>
+                        <option value="bn-IN">বাংলা (Bengali)</option>
+                        <option value="te-IN">తెలుగు (Telugu)</option>
+                    </select>
+                </div>
+                <div class="toggle-wrapper">
+                    <input type="checkbox" id="themeToggle" hidden />
+                    <label for="themeToggle" class="switch">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main id="chat-box"></main>
+
+        <div class="quick-buttons">
+            <button onclick="sendQuickMessage('earthquake')"><i class="fas fa-house-crack"></i> Earthquake</button>
+            <button onclick="sendQuickMessage('flood')"><i class="fas fa-water"></i> Flood</button>
+            <button onclick="sendQuickMessage('fire')"><i class="fas fa-fire"></i> Fire</button>
+            <button onclick="sendQuickMessage('cyclone')"><i class="fas fa-wind"></i> Cyclone</button>
+            <button onclick="sendQuickMessage('heatwave')"><i class="fas fa-sun"></i> Heatwave</button>
+        </div>
+
+        <div class="input-box">
+            <div class="plus-wrapper">
+                <button id="plusBtn"><i class="fas fa-plus"></i></button>
+                <div id="plusMenu" class="hidden">
+                    <button id="uploadPhoto"><i class="fas fa-image"></i><span>Add Photo</span></button>
+                    <input type="file" id="photoInput" accept="image/*" hidden />
+                    <button id="recordVoice"><i class="fas fa-microphone"></i><span>Record Voice</span></button>
+                </div>
+            </div>
+
+            <input type="text" id="userInput" placeholder="Type your question..." />
+            <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+
+        <button id="clearChatBtn">Clear Chat</button>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
